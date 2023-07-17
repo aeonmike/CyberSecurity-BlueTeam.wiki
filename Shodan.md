@@ -38,6 +38,9 @@ This means that you either don't have Python properly installed or that you're r
 ```
 easy_install -U --user shodan
 ```
+
 Or if your system only has the pip3 tool:
 
-$ pip3 install -U --user shodan
+```
+pip3 install -U --user shodan
+```
