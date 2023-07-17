@@ -35,7 +35,9 @@ pip: command not found
 ```
 This means that you either don't have Python properly installed or that you're running an older version which doesn't include pip. Try using one of these alternate commands to install the Shodan CLI:
 
-$ easy_install -U --user shodan
+```
+easy_install -U --user shodan
+```
 Or if your system only has the pip3 tool:
 
 $ pip3 install -U --user shodan
