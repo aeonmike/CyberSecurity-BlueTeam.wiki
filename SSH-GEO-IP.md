@@ -1,0 +1,77 @@
+# Install GeoIP and GeoIP Database
+
+First, install GeoIP binary for Linux and their database based on your operating system. For CentOS and RedHat users GeoIP binary and database are combined in a single package.
+
+**On CentOS and RedHat:**
+
+`sudo yum install GeoIP `
+
+**On Ubuntu and Debian:**
+
+`sudo apt-get install geoip-bin geoip-database `
+
+## Create the SSH/FTP Filter Script
+
+Now create a shell script that checks for all incoming connection IP addresses and searches their corresponding country using the GeoIP database and allowed only those countries whose code is defined in ALLOW_COUNTRIES variable in the script.
+
+`touch /usr/local/bin/ipfilter.sh `
+
+```
+cat <<EOF | sudo tee /usr/local/bin/ipfilter.sh 
+
+#!/bin/bash
+# License: WTFPL
+
+# UPPERCASE space-separated country codes to ACCEPT
+ALLOW_COUNTRIES="IN US"
+LOGDENY_FACILITY="authpriv.notice"
+
+if [ $# -ne 1 ]; then
+  echo "Usage:  `basename $0` " 1>&2
+  exit 0 # return true in case of config issue
+fi
+
+if [[ "`echo $1 | grep ':'`" != "" ]] ; then
+  COUNTRY=`/usr/bin/geoiplookup6 "$1" | awk -F ": " '{ print $2 }' | awk -F "," '{ print $1 }' | head -n 1`
+else
+  COUNTRY=`/usr/bin/geoiplookup "$1" | awk -F ": " '{ print $2 }' | awk -F "," '{ print $1 }' | head -n 1`
+fi
+[[ $COUNTRY = "IP Address not found" || $ALLOW_COUNTRIES =~ $COUNTRY ]] && RESPONSE="ALLOW" || RESPONSE="DENY"
+
+if [[ "$RESPONSE" == "ALLOW" ]] ; then
+  logger -p $LOGDENY_FACILITY "$RESPONSE sshd connection from $1 ($COUNTRY)"
+  exit 0
+else
+  logger -p $LOGDENY_FACILITY "$RESPONSE sshd connection from $1 ($COUNTRY)"
+  exit 1
+fi
+
+EOF
+```
+
+**Make this script executable**
+
+`chmod +x /usr/local/bin/ipfilter.sh `
+
+## Restrict SSH/FTP Connections
+
+Now apply SSH and FTP restrictions using TCP wrappers. First we need to deny everyone by adding below line in /etc/hosts.deny.
+
+```
+cat <<EOF | sudo tee /etc/hosts.deny
+
+sshd: ALL
+vsftpd: ALL
+EOF
+
+
+```
+## Now edit /etc/hosts.allow and allow only those ips which are allowed by your IP filter script.
+
+```
+cat <<EOF | sudo tee /etc/hosts.allow
+
+sshd: ALL: spawn /usr/local/bin/ipfilter.sh %a
+vsftp: ALL: spawn /usr/local/bin/ipfilter.sh %a
+EOF
+```
