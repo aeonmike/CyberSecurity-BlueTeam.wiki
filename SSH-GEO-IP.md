@@ -102,3 +102,61 @@ sshd: ALL: spawn /usr/local/bin/ipfilter.sh %a
 vsftp: ALL: spawn /usr/local/bin/ipfilter.sh %a
 EOF
 ```
+
+
+```
+#!/bin/bash
+# License: WTFPL
+# Date: 20191129
+# Original Source:
+
+# UPPERCASE space-separated country codes to ACCEPT
+ALLOW_COUNTRIES="CH ZZ"
+
+# Space-separated IPs to ACCEPT
+ALLOW_IPS="192.168.1.0/24"
+
+LOG_FACILITY="authpriv.notice"
+
+if [ $# -ne 1 ]; then
+echo "Usage: `basename $0` " 1>&2
+exit 0 # return true in case of config issue
+fi
+
+echo $1 | /usr/bin/grepcidr "$ALLOW_IPS" &> /dev/null
+
+# Fixed static IP
+if [ ${PIPESTATUS[1]} -eq 0 ]; then
+RESPONSE="ALLOW"
+logger -s -p $LOG_FACILITY "$RESPONSE sshd connection from $1 (Whitelisted)"
+exit 0
+fi
+
+# Geoip-Lookup
+COUNTRY="$(/usr/bin/mmdblookup -f /usr/share/GeoIP/GeoLite2-Country.mmdb -i "$1" country iso_code 2>&1 | awk '/".*"/{gsub(/"/,""); print $1 }')"
+
+[[ $COUNTRY == "" ]] && COUNTRY="ZZ" || True
+
+[[ $ALLOW_COUNTRIES =~ $COUNTRY ]] && RESPONSE="ALLOW" || RESPONSE="DENY"
+
+logger -s -p $LOG_FACILITY "$RESPONSE sshd connection from $1 ($COUNTRY)"
+
+[[ "$RESPONSE" == "ALLOW" ]] && exit 0 || exit 1
+
+Someone from wrote on Nov 13th, 2019:
+
+Even that above works great. Thanks for it, it inspired me to improve it a little.
+
+```
+
+```
+you can replace :
+# use mmdblook also works for ipv6
+COUNTRY="$(/usr/bin/mmdblookup -f /var/lib/GeoIP/GeoLite2-Country.mmdb -i "$1" country iso_code 2>&1| awk -F '"' '{ print $2 }'|head -n 2|tail -n 1)"
+COUNTRY=${COUNTRY:=IP Address not found}
+
+with
+COUNTRY="$(/usr/bin/mmdblookup -f /var/lib/GeoIP/GeoLite2-Country.mmdb -i "$1" country iso_code 2>&1| awk -F '"' '{ print $2 }'|head -n 2|tail -n 1)"
+
+after you installed : mmdb-bin
+```
