@@ -51,6 +51,14 @@ EOF
 
 **Updated Script**
 
+ISSUE on spawn on CENTOS 7
+reverted to GEOIP list
+
+```
+sshd : ALL EXCEPT $(cat /path/to/allowed_ips.txt)
+```
+
+
 ```
 #!/bin/bash
 
