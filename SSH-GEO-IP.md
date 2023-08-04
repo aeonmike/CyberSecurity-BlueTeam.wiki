@@ -6,7 +6,7 @@ First, install GeoIP binary for Linux and their database based on your operating
 
 **make sure TCP wrapper is installed**
 
-```yum install tcpd```
+```yum -y install tcp_wrappers```
 
 
 `sudo yum install GeoIP `
