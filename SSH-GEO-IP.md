@@ -4,6 +4,11 @@ First, install GeoIP binary for Linux and their database based on your operating
 
 **On CentOS and RedHat:**
 
+**make sure TCP wrapper is installed**
+
+```yum install tcpd```
+
+
 `sudo yum install GeoIP `
 
 **On Ubuntu and Debian:**
