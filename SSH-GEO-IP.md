@@ -229,10 +229,10 @@ systemctl enable iptables
 systemctl restart iptables
 }
 ```
-## BLOCK Top 20 Spammer
+## BLOCK Top 10 Spammer Country
 
 ```
- iptables -I INPUT -m geoip --src-cc KR -j DROP
+iptables -I INPUT -m geoip --src-cc CN,SA,KR,JP,RU,MX,FR,DO,IN -j DROP
 ```
 
 ## Edit cron
