@@ -173,3 +173,73 @@ COUNTRY="$(/usr/bin/mmdblookup -f /var/lib/GeoIP/GeoLite2-Country.mmdb -i "$1" c
 
 after you installed : mmdb-bin
 ```
+
+
+-----------------------
+
+RPM based - GEO 
+
+
+Install Packages
+
+```
+{
+yum install gcc gcc-c++ iptables-devel kernel-devel kernel-devel-`uname -r` wget
+yum install gcc gcc-c++ make automake unzip zip xz kernel-devel-`uname -r` iptables-devel
+yum install perl-Text-CSV_XS
+}
+```
+
+```
+{
+https://inai.de/files/xtables-addons/xtables-addons-2.14.tar.xz
+cd /tmp/
+wget -c https://inai.de/files/xtables-addons/xtables-addons-2.14.tar.xz
+tar -xvf xtables-addons-2.14.tar.xz
+}
+```
+
+
+Edit 
+```
+cd xtables-addons-2.14
+nano extentions/Kbuild
+```
+
+Remove comment
+#TARPIT
+#CHAOS
+
+```
+{
+./configure
+make
+make install
+modprobe xt_geoip
+mkdir /usr/share/xt_geoip/
+}
+```
+
+```
+{
+wget -q https://legacy-geoip-csv.ufficyo.com/Legacy-MaxMind-GeoIP-database.tar.gz -O - | tar -xvzf - -C /usr/share/xt_geoip
+yum install iptables-services
+service iptables save
+systemctl enable iptables
+systemctl restart iptables
+}
+```
+## BLOCK Top 20 Spammer
+
+```
+ iptables -I INPUT -m geoip --src-cc KR -j DROP
+```
+
+## Edit cron
+
+#cron
+
+```
+30 23 * * * wget -q https://legacy-geoip-csv.ufficyo.com/Legacy-MaxMind-GeoIP-database.tar.gz -O - | tar -xvzf - -C /usr/share/xt_geoip
+```
+
