@@ -3,9 +3,6 @@
 #
 # Perform hardening operations for Debian distributions
 #####################
-# Author : Emir Ozer
-# Creation Date: 11 Jan 2015
-#####################
 echo -n "I do not claim any responsibility for your use of this script."
 
 sys_upgrades() {
