@@ -235,6 +235,12 @@ systemctl restart iptables
 iptables -I INPUT -m geoip --src-cc CN,SA,KR,JP,RU,MX,FR,DO,IN -j DROP
 ```
 
+## DROP all connections except USA and PH
+
+```
+iptables -A INPUT -m geoip ! --src-cc USA,PH -j DROP
+```
+
 ## Edit cron
 
 #cron
