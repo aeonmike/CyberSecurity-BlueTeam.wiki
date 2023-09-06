@@ -34,6 +34,11 @@ if allof(
 }
 ```
 
+#Enable Sieve Edit
+
+zmprov mc default zimbraSieveEditHeaderEnabled TRUE
+
+
 #Apply to User
 
 ```cat /tmp/myfilters |xargs -0 zmprov ma info@example.com zimbraAdminSieveScriptBefore```
