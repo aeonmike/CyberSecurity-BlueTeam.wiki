@@ -34,9 +34,11 @@ if allof(
 }
 ```
 
-#Enable Sieve Edit
+# Enable Sieve Edit
 
+```
 zmprov mc default zimbraSieveEditHeaderEnabled TRUE
+```
 
 
 #Apply to User
