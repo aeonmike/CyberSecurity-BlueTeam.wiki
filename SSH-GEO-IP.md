@@ -199,6 +199,18 @@ tar -xvf xtables-addons-2.14.tar.xz
 }
 ```
 
+## Other Source of xtables
+
+```
+{
+cd /tmp/
+wget -c https://sourceforge.net/projects/xtables-addons/files/Xtables-addons/xtables-addons-2.14.tar.xz
+tar -xvf xtables-addons-2.14.tar.xz
+cd xtables-addons-2.14
+vi extensions/Kbuild
+}
+```
+
 
 Edit 
 ```
