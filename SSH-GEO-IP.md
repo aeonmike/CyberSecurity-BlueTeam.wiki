@@ -175,9 +175,9 @@ after you installed : mmdb-bin
 ```
 
 
------------------------
+-------------------------------------------------------------------
 
-RPM based - GEO 
+# RPM based - GEO (CENTOS / ROCKY LINUX)
 
 
 Install Packages
@@ -235,10 +235,12 @@ systemctl restart iptables
 iptables -I INPUT -m geoip --src-cc CN,SA,KR,JP,RU,MX,FR,DO,IN -j DROP
 ```
 
-## DROP all connections except USA and PH
+## DROP all connections ports connection whitelist GEO
 
 ```
-iptables -A INPUT -m geoip ! --src-cc USA,PH -j DROP
+iptables -A INPUT -s 127.0.0.0/8 -j ACCEPT
+iptables -A INPUT -s IP-OF-MY-SERVER -j ACCEPT
+iptables -A INPUT -m geoip ! --src-cc PH,ID,HK -p tcp -m multiport --dport 80,443 -j DROP
 ```
 
 ## Edit cron
