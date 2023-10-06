@@ -2,6 +2,7 @@
 nano antiransom.sh
 ```
 
+```
 #!/bin/bash
 
 while true; do
@@ -36,6 +37,7 @@ while inotifywait -e modify /var/log/messages; do
           fi
     done < /tmp/samba_log.lst
 done
+```
 
 
 # SMB Config
