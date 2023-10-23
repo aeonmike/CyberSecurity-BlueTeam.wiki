@@ -58,6 +58,7 @@ EOF
 
 ```
 {
+sudo yum list audit audit-libs -y
 echo 'Enable auditd Service'
 systemctl enable auditd.service
 systemctl start auditd.service
