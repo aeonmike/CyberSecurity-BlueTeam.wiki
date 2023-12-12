@@ -274,7 +274,7 @@ ZW: Zimbabwe
 ```
 
 
-
+<pre>
 
 `geoname_id,locale_code,continent_code,continent_name,country_iso_code,country_name`
 `49518,en,AF,Africa,RW,Rwanda`
@@ -527,3 +527,4 @@ ZW: Zimbabwe
 `7626836,en,NA,"North America",CW,Curaçao`
 `7626844,en,NA,"North America",BQ,Bonaire`
 `7909807,en,AF,Africa,SS,"South Sudan"`
+</pre>
