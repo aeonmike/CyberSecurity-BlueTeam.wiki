@@ -1,3 +1,25 @@
+# Install GEOIP in RPM Base
+
+
+Sign up in https://www.maxmind.com/en/geolite2/signup
+
+
+## Create script to download the GEO DB using your generated License file
+
+```
+#!/bin/sh
+
+export GEOIP_EDITION='GeoLite2-Country'
+export GEOIP_LICENCE_KEY='secret_licence_key'
+export GEOIP_TMP_FILE=geoip.tar.gz
+
+curl -sS "https://download.maxmind.com/app/geoip_download?edition_id=${GEOIP_EDITION}&license_key=${GEOIP_LICENCE_KEY}&suffix=tar.gz" > $GEOIP_TMP_FILE && \
+tar -xzf $GEOIP_TMP_FILE --wildcards "*/${GEOIP_EDITION}.mmdb" --strip=1                                                                                && \
+rm $GEOIP_TMP_FILE
+```
+
+# COUNTRY CODE
+
 ```
 AD: Andorra
 AE: United Arab Emirates
